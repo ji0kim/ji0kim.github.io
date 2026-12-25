@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfbf9, #111110);
+  --ink: light-dark(#161615, #eeeeea);
+  --muted: light-dark(#5d5d58, #a6a69f);
+  --accent: light-dark(#0b7a45, #4fd08b);
+  --line: light-dark(#d5d5cf, #383835);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 'Figtree Variable', system-ui, sans-serif; overflow-x: clip; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+header, main, footer { width: min(100% - 36px, 920px); margin-inline: auto; }
+h1, h2, h3, h4, h5, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font-size: clamp(40px, 8vw, 76px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 650; }
+h2 { font-size: 18px; font-weight: 500; color: var(--muted); }
+h3 { font-size: clamp(25px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 650; }
+p { max-width: 56ch; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+button { font: inherit; cursor: pointer; }
+.muted, .note { color: var(--muted); font-size: 16px; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-weight: 650; }
+main { padding: clamp(48px, 9vw, 110px) 0 24px; }
+.lead { margin-top: 26px; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; }
+section[aria-labelledby] { margin-top: clamp(64px, 10vw, 120px); }
+article { display: grid; gap: 12px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+article > div:first-child { display: grid; gap: 12px; }
+.featured { grid-template-columns: 1.1fr 1fr; gap: 36px clamp(24px, 7vw, 80px); align-items: center; }
+footer { display: grid; gap: 12px; padding: 40px 0 72px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 22px; }
+.theme { width: 44px; height: 44px; margin-right: -11px; padding: 11px; border: 0; background: none; color: var(--ink); }
+.theme svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.mark { position: relative; display: inline-block; }
+.mark svg { position: absolute; overflow: visible; fill: none; stroke: var(--accent); stroke-width: clamp(4px, 0.5vw, 7px); stroke-linecap: round; pointer-events: none; animation: draw 0.7s ease-out; }
+.mark-circle svg { left: -7%; top: -2%; width: 114%; height: 112%; }
+.mark-underline svg { left: 0; bottom: -0.14em; width: 100%; height: 0.24em; }
+@keyframes draw { from { clip-path: inset(-20% 110% -20% -10%); } to { clip-path: inset(-20% -10% -20% -10%); } }
+
+.minor { font-size: 22px; }
+.points { display: grid; gap: 8px; max-width: 60ch; padding-left: 20px; list-style: disc; }
+.points li::marker { color: var(--accent); }
+
+/* The phone keeps the app's own light palette in both themes. */
+.choir-demo { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.phone { color-scheme: light; box-shadow: 0 0 0 1px var(--line); width: min(100%, 370px); padding: 10px; border-radius: 44px; background: #0a0a0a; }
+.phone-screen { height: 520px; overflow-y: auto; border-radius: 34px; background: #f4f4f5; color: #1c2b24; padding: 26px 14px 18px; font-size: 16px; }
+.phone :focus-visible { outline-color: #14606f; }
+.phone-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; margin-bottom: 10px; padding: 0 6px; }
+.phone-title { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.phone-top button { min-height: 44px; padding: 0; border: 0; background: none; color: #14606f; font-weight: 650; }
+.hymn-card { padding: 20px 18px; border-radius: 26px; background: #e2efdd; }
+.hymn-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hymn-head h4 { font-size: 17px; }
+.pill { padding: 5px 12px; border-radius: 99px; background: #c9e4dc; font-size: 14px; font-weight: 600; }
+.hymn-number { font-size: 20px; margin-top: 10px; }
+.hymn-title { font-size: 33px; line-height: 1.06; letter-spacing: -0.02em; font-weight: 500; margin: 2px 0 14px; }
+.chip { min-height: 44px; padding: 0 18px; border: 1.5px solid #14606f; border-radius: 99px; background: none; color: #14606f; font-weight: 650; }
+.hymn-parts { font-size: 14px; margin-top: 10px; }
+.hymn-second { margin-top: 16px; padding-top: 16px; border-top: 1px solid #b4c9b3; }
+.hymn-card h5 { font-size: 14px; margin: 12px 0 6px; }
+.hymn-card ul { display: grid; gap: 8px; }
+.hymn-card li { display: grid; grid-template-columns: 48px 1fr; }
+.hymn-card small { display: block; font-size: 14px; color: #4c5b53; }
+.song-list { display: grid; gap: 10px; }
+.song-list button { display: grid; gap: 2px; width: 100%; padding: 16px; text-align: left; border: 0; border-radius: 16px; background: #fff; color: inherit; }
+.lyrics { white-space: pre-line; padding: 18px; border-radius: 16px; background: #fff; }
+
+@media (max-width: 700px) { .featured { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .mark svg { animation: none; } }
